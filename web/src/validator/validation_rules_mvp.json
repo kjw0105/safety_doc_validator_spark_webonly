@@ -1,0 +1,95 @@
+{
+  "version": "mvp-1.0",
+  "rules": [
+    {
+      "id": "C-RA-001",
+      "doc_type": "위험성평가서",
+      "category": "완전성",
+      "severity": "high",
+      "desc": "서명/확인란 누락(필수)",
+      "check": "attachments.signatures exists AND len>=1"
+    },
+    {
+      "id": "C-RA-002",
+      "doc_type": "위험성평가서",
+      "category": "완전성",
+      "severity": "high",
+      "desc": "행 필수 필드 누락(task/hazard/cause/existing_controls/likelihood/severity/risk_level)",
+      "check": "for each row in table_rows: required fields non-empty"
+    },
+    {
+      "id": "C-IN-001",
+      "doc_type": "안전점검표",
+      "category": "완전성",
+      "severity": "high",
+      "desc": "점검일/점검자 누락",
+      "check": "meta.inspection_date AND meta.inspector_name"
+    },
+    {
+      "id": "C-IN-002",
+      "doc_type": "안전점검표",
+      "category": "완전성",
+      "severity": "med",
+      "desc": "미흡인데 비고(지적사항) 누락",
+      "check": "if row.result=='미흡' then row.note non-empty"
+    },
+    {
+      "id": "C-TBM-001",
+      "doc_type": "작업전 안전점검표(TBM)",
+      "category": "완전성",
+      "severity": "high",
+      "desc": "TBM 실시일/작업내용/주요위험/안전조치 누락",
+      "check": "meta.tbm_date AND content.work_plan AND content.major_hazards>=1 AND content.controls>=1"
+    },
+    {
+      "id": "C-TBM-002",
+      "doc_type": "작업전 안전점검표(TBM)",
+      "category": "완전성",
+      "severity": "high",
+      "desc": "책임자 서명/확인란 누락(필수)",
+      "check": "attachments.signatures exists AND len>=1"
+    },
+    {
+      "id": "K-RA-001",
+      "doc_type": "위험성평가서",
+      "category": "일관성",
+      "severity": "high",
+      "desc": "작성일/작업일/조치기한 날짜 순서 오류",
+      "check": "meta.created_date <= meta.work_date AND (row.action_due is null OR meta.work_date <= row.action_due)"
+    },
+    {
+      "id": "K-RA-002",
+      "doc_type": "위험성평가서",
+      "category": "일관성",
+      "severity": "med",
+      "desc": "요약(total_items)과 실제 행 수 불일치",
+      "check": "if summary.total_items exists then summary.total_items == len(table_rows)"
+    },
+    {
+      "id": "K-IN-001",
+      "doc_type": "안전점검표",
+      "category": "일관성",
+      "severity": "med",
+      "desc": "미흡인데 조치상태가 '해당없음'인 내부 모순",
+      "check": "if row.result=='미흡' then row.status != '해당없음'"
+    },
+    {
+      "id": "K-GEN-001",
+      "doc_type": "*",
+      "category": "일관성",
+      "severity": "low",
+      "desc": "문서번호(doc_id) 형식 불일치(정규식)",
+      "check": "if meta.doc_id exists then matches ^[A-Z]{2,4}-\\d{4}-\\d{3,6}$ (configurable)"
+    }
+  ],
+  "scoring": {
+    "base": 100,
+    "deductions": {
+      "high": 12,
+      "med": 7,
+      "low": 3
+    },
+    "min": 0,
+    "max": 100
+  }
+}
