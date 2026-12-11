@@ -1,4 +1,6 @@
-# Safety Doc Validator (Spark / Free) - Web Only MVP
+# Safety Doc Validator — Web-only MVP
+
+> 초기 구현 / Early prototype: 브라우저 중심의 PDF 검증 MVP입니다. 확장된 프로젝트는 [Smart Safety Guardian](https://github.com/kjw0105/ai_x)에서 확인할 수 있습니다.
 
 왜 이 버전이 필요한가?
 - Spark(무료)에서는 프로젝트에서 Firebase Storage를 '설정'하려면 업그레이드가 필요할 수 있고,
